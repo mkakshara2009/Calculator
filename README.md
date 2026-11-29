@@ -15,10 +15,12 @@ Use JavaScript to evaluate the arithmetic expression.
 Display the calculated result on the calculator screen.
 Provide a clear button to reset the calculator.
 Test the calculator with different arithmetic operations.
+
+
 PROGRAM
 OUTPUT
-RESULT
-Thus, a JavaScript-based calculator was successfully designed and developed to perform basic arithmetic operations using HTML, CSS, and JavaScript.
+
+<img width="707" height="601" alt="Screenshot 2026-11-29 204540" src="https://github.com/user-attachments/assets/289a1da0-50de-48ff-86e0-1b670eba8086" />
 
 RESULT
 Thus, a JavaScript-based calculator was successfully designed and developed to perform basic arithmetic operations using HTML, CSS, and JavaScript.
