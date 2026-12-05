@@ -19,6 +19,175 @@ Test the calculator with different arithmetic operations.
 
 PROGRAM
 ```
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>My Calculator</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+   <div class="calculator">
+       <h2>Calculator</h2>
+ 
+       <div class="display">
+           <div id="previous"></div>
+           <input type="text" id="result" value="0" readonly>
+       </div>
+ 
+       <div class="buttons">
+           <button class="clear" onclick="clearDisplay()">C</button>
+           <button class="delete" onclick="deleteLast()">DEL</button>
+           <button class="operator" onclick="appendOperator('%')">%</button>
+           <button class="operator" onclick="appendOperator('/')">÷</button>
+ 
+           <button onclick="appendNumber('7')">7</button>
+           <button onclick="appendNumber('8')">8</button>
+           <button onclick="appendNumber('9')">9</button>
+           <button class="operator" onclick="appendOperator('*')">×</button>
+ 
+           <button onclick="appendNumber('4')">4</button>
+           <button onclick="appendNumber('5')">5</button>
+           <button onclick="appendNumber('6')">6</button>
+           <button class="operator" onclick="appendOperator('-')">−</button>
+ 
+           <button onclick="appendNumber('1')">1</button>
+           <button onclick="appendNumber('2')">2</button>
+           <button onclick="appendNumber('3')">3</button>
+           <button class="operator" onclick="appendOperator('+')">+</button>
+ 
+           <button onclick="appendNumber('0')">0</button>
+           <button onclick="appendDecimal()">.</button>
+           <button class="equal" onclick="calculate()">=</button>
+       </div>
+   </div>
+ 
+   <script src="scripts.js"></script>
+</body>
+</html>
+style.css
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+ 
+body {
+   font-family: Arial, sans-serif;
+   background: linear-gradient(135deg, #141e30, #243b55);
+   min-height: 100vh;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+}
+ 
+.calculator {
+   width: 330px;
+   padding: 25px;
+   background: #1e293b;
+   border-radius: 20px;
+   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+ 
+h2 {
+   text-align: center;
+   color: white;
+   margin-bottom: 20px;
+}
+ 
+.display {
+   background: #0f172a;
+   padding: 15px;
+   border-radius: 10px;
+   margin-bottom: 20px;
+   min-height: 85px;
+   text-align: right;
+}
+ 
+#previous {
+   color: #94a3b8;
+   font-size: 14px;
+   min-height: 20px;
+}
+ 
+#result {
+   width: 100%;
+   border: none;
+   outline: none;
+   background: transparent;
+   color: white;
+   text-align: right;
+   font-size: 30px;
+   font-weight: bold;
+}
+ 
+.buttons {
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 10px;
+}
+ 
+button {
+   height: 55px;
+   border: none;
+   border-radius: 10px;
+   background: #334155;
+   color: white;
+   font-size: 20px;
+   cursor: pointer;
+   transition: 0.2s;
+}
+ 
+button:hover {
+   background: #475569;
+   transform: scale(1.05);
+}
+ 
+.operator {
+   background: #2563eb;
+}
+ 
+.operator:hover {
+   background: #1d4ed8;
+}
+ 
+.clear {
+   background: #dc2626;
+}
+ 
+.clear:hover {
+   background: #b91c1c;
+}
+ 
+.delete {
+   background: #d97706;
+}
+ 
+.delete:hover {
+   background: #b45309;
+}
+ 
+.equal {
+   background: #16a34a;
+   grid-column: span 2;
+}
+ 
+.equal:hover {
+   background: #15803d;
+}
+ 
+@media (max-width: 400px) {
+   .calculator {
+       width: 90%;
+       padding: 18px;
+   }
+}
+
+scripts.js
+
 let expression = "";
 let justCalculated = false;
  
